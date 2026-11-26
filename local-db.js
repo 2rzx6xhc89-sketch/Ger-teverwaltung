@@ -98,6 +98,7 @@
   }
   window.LocalDB={
     init:init,
+    peek:path=>mem.has(path)?mem.get(path):undefined,
     doc:docRef,
     collection:colRef,
     exportAll:async()=>{await init();const docs={};mem.forEach((v,k)=>{docs[k]=v;});return{format:'galabau-geraete',version:1,exportiert:new Date().toISOString(),docs:docs};},

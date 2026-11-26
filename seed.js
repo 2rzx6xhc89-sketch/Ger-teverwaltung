@@ -47,7 +47,18 @@ window.SEED_DOCS={
     "t": "Angelegt (Beispiel)",
     "u": null
    }
-  ]
+  ],
+  "anlage": {
+   "aktiv": true,
+   "nr": "1042",
+   "datum": "2022-03-15",
+   "kosten": 32500,
+   "nutzung": 6,
+   "notiz": "Beispiel"
+  },
+  "anschaffung": "2022-03-15",
+  "preis": 32500,
+  "istFahrzeug": true
  },
  "geraete/F-0002": {
   "kategorie": "Fahrzeug",
@@ -88,7 +99,15 @@ window.SEED_DOCS={
     "t": "Angelegt (Beispiel)",
     "u": null
    }
-  ]
+  ],
+  "anlage": {
+   "aktiv": true,
+   "nr": "1077",
+   "datum": "2024-05-02",
+   "kosten": 48900,
+   "nutzung": 6,
+   "notiz": "Beispiel"
+  }
  },
  "geraete/F-0003": {
   "kategorie": "Fahrzeug",
@@ -316,6 +335,17 @@ window.SEED_DOCS={
     "letzte": "2026-01-12",
     "faellig": "2027-01-12",
     "notiz": ""
+   },
+   {
+    "id": "d3",
+    "art": "Ölwechsel",
+    "intervall": 0,
+    "intervallStd": 100,
+    "letzte": "2026-06-10",
+    "letzteStd": 460,
+    "faellig": "",
+    "faelligStd": 560,
+    "notiz": "Motoröl und Filter"
    }
   ],
   "inv": "M-0001",
@@ -327,7 +357,17 @@ window.SEED_DOCS={
     "t": "Angelegt (Beispiel)",
     "u": null
    }
-  ]
+  ],
+  "stunden": 548,
+  "stundenDatum": "2026-10-16",
+  "anlage": {
+   "aktiv": true,
+   "nr": "1051",
+   "datum": "2023-04-18",
+   "kosten": 18400,
+   "nutzung": 8,
+   "notiz": "Beispiel"
+  }
  },
  "geraete/M-0002": {
   "kategorie": "Maschine",
@@ -357,6 +397,17 @@ window.SEED_DOCS={
     "letzte": "2026-02-10",
     "faellig": "2027-02-10",
     "notiz": ""
+   },
+   {
+    "id": "e3",
+    "art": "Ölwechsel",
+    "intervall": 12,
+    "intervallStd": 250,
+    "letzte": "2026-03-20",
+    "letzteStd": 750,
+    "faellig": "2027-03-20",
+    "faelligStd": 1000,
+    "notiz": "Motor- und Hydrauliköl, was zuerst erreicht wird"
    }
   ],
   "inv": "M-0002",
@@ -368,7 +419,9 @@ window.SEED_DOCS={
     "t": "Angelegt (Beispiel)",
     "u": null
    }
-  ]
+  ],
+  "stunden": 880,
+  "stundenDatum": "2026-10-15"
  },
  "geraete/M-0003": {
   "kategorie": "Maschine",
@@ -390,6 +443,17 @@ window.SEED_DOCS={
     "letzte": "2025-12-01",
     "faellig": "2026-12-01",
     "notiz": ""
+   },
+   {
+    "id": "f2",
+    "art": "Wartung nach Herstellervorgabe",
+    "intervall": 0,
+    "intervallStd": 100,
+    "letzte": "2026-04-02",
+    "letzteStd": 200,
+    "faellig": "",
+    "faelligStd": 300,
+    "notiz": "Luftfilter, Zündkerze, Öl"
    }
   ],
   "inv": "M-0003",
@@ -401,7 +465,9 @@ window.SEED_DOCS={
     "t": "Angelegt (Beispiel)",
     "u": null
    }
-  ]
+  ],
+  "stunden": 312,
+  "stundenDatum": "2026-10-14"
  },
  "lager/l-aussen": {
   "name": "Außenlager Container",
@@ -853,5 +919,222 @@ window.SEED_DOCS={
     "fehlt": 0
    }
   ]
+ },
+ "betriebsstunden/bs-1-1": {
+  "geraetId": "M-0001",
+  "wert": 410,
+  "datum": "2026-05-15",
+  "user": null,
+  "zeit": 1760000000001,
+  "notiz": "",
+  "korrektur": false,
+  "beispiel": true
+ },
+ "betriebsstunden/bs-1-2": {
+  "geraetId": "M-0001",
+  "wert": 447,
+  "datum": "2026-06-15",
+  "user": null,
+  "zeit": 1760000000002,
+  "notiz": "",
+  "korrektur": false,
+  "beispiel": true
+ },
+ "betriebsstunden/bs-1-3": {
+  "geraetId": "M-0001",
+  "wert": 489,
+  "datum": "2026-07-15",
+  "user": null,
+  "zeit": 1760000000003,
+  "notiz": "",
+  "korrektur": false,
+  "beispiel": true
+ },
+ "betriebsstunden/bs-1-4": {
+  "geraetId": "M-0001",
+  "wert": 512,
+  "datum": "2026-08-14",
+  "user": null,
+  "zeit": 1760000000004,
+  "notiz": "",
+  "korrektur": false,
+  "beispiel": true
+ },
+ "betriebsstunden/bs-1-5": {
+  "geraetId": "M-0001",
+  "wert": 531,
+  "datum": "2026-09-15",
+  "user": null,
+  "zeit": 1760000000005,
+  "notiz": "",
+  "korrektur": false,
+  "beispiel": true
+ },
+ "betriebsstunden/bs-1-6": {
+  "geraetId": "M-0001",
+  "wert": 548,
+  "datum": "2026-10-16",
+  "user": null,
+  "zeit": 1760000000006,
+  "notiz": "",
+  "korrektur": false,
+  "beispiel": true
+ },
+ "betriebsstunden/bs-2-1": {
+  "geraetId": "M-0002",
+  "wert": 790,
+  "datum": "2026-05-15",
+  "user": null,
+  "zeit": 1760000000001,
+  "notiz": "",
+  "korrektur": false,
+  "beispiel": true
+ },
+ "betriebsstunden/bs-2-2": {
+  "geraetId": "M-0002",
+  "wert": 822,
+  "datum": "2026-07-15",
+  "user": null,
+  "zeit": 1760000000002,
+  "notiz": "",
+  "korrektur": false,
+  "beispiel": true
+ },
+ "betriebsstunden/bs-2-3": {
+  "geraetId": "M-0002",
+  "wert": 858,
+  "datum": "2026-09-15",
+  "user": null,
+  "zeit": 1760000000003,
+  "notiz": "",
+  "korrektur": false,
+  "beispiel": true
+ },
+ "betriebsstunden/bs-2-4": {
+  "geraetId": "M-0002",
+  "wert": 880,
+  "datum": "2026-10-15",
+  "user": null,
+  "zeit": 1760000000004,
+  "notiz": "",
+  "korrektur": false,
+  "beispiel": true
+ },
+ "betriebsstunden/bs-3-1": {
+  "geraetId": "M-0003",
+  "wert": 268,
+  "datum": "2026-06-10",
+  "user": null,
+  "zeit": 1760000000001,
+  "notiz": "",
+  "korrektur": false,
+  "beispiel": true
+ },
+ "betriebsstunden/bs-3-2": {
+  "geraetId": "M-0003",
+  "wert": 291,
+  "datum": "2026-08-12",
+  "user": null,
+  "zeit": 1760000000002,
+  "notiz": "",
+  "korrektur": false,
+  "beispiel": true
+ },
+ "betriebsstunden/bs-3-3": {
+  "geraetId": "M-0003",
+  "wert": 312,
+  "datum": "2026-10-14",
+  "user": null,
+  "zeit": 1760000000003,
+  "notiz": "",
+  "korrektur": false,
+  "beispiel": true
+ },
+ "etiketten/E-0001": {
+  "zuweisung": null,
+  "gedruckt": "2026-10-20",
+  "user": null,
+  "beispiel": true
+ },
+ "etiketten/E-0002": {
+  "zuweisung": null,
+  "gedruckt": "2026-10-20",
+  "user": null,
+  "beispiel": true
+ },
+ "etiketten/E-0003": {
+  "zuweisung": null,
+  "gedruckt": "2026-10-20",
+  "user": null,
+  "beispiel": true
+ },
+ "reparaturen/r-bsp-1": {
+  "geraetId": "F-0001",
+  "art": "Reparatur",
+  "titel": "Bremsbeläge vorn erneuert",
+  "text": "Beläge verschlissen, Scheiben geprüft und in Ordnung.",
+  "durch": "Werkstatt Meyer",
+  "kosten": 285.5,
+  "zeit": 1789200900000,
+  "datum": "2026-09-12",
+  "uhr": "10:15",
+  "teile": [
+   {
+    "name": "Bremsbeläge Satz vorn",
+    "menge": 1,
+    "einheit": "Satz"
+   },
+   {
+    "name": "Bremsenreiniger",
+    "menge": 1,
+    "einheit": "Dose"
+   }
+  ],
+  "user": "Beispiel",
+  "erfasst": 1789202400000,
+  "beispiel": true
+ },
+ "reparaturen/r-bsp-2": {
+  "geraetId": "M-0001",
+  "art": "Wartung / Service",
+  "titel": "Messer geschärft, Luftfilter gereinigt",
+  "text": "",
+  "durch": "eigene Werkstatt",
+  "kosten": 0,
+  "zeit": 1791203400000,
+  "datum": "2026-10-05",
+  "uhr": "14:30",
+  "teile": [
+   {
+    "name": "Luftfilter",
+    "menge": 1,
+    "einheit": "Stk"
+   }
+  ],
+  "user": "Beispiel",
+  "erfasst": 1791204300000,
+  "beispiel": true
+ },
+ "beladung/l-bsp-1": {
+  "fahrzeugId": "F-0001",
+  "typ": "geraet",
+  "refId": "G-0001",
+  "datum": "2026-11-02",
+  "zeit": 1793000000000,
+  "user": "Beispiel",
+  "beispiel": true
+ },
+ "beladung/l-bsp-2": {
+  "fahrzeugId": "F-0001",
+  "typ": "teil",
+  "refId": "T-0003",
+  "menge": 1,
+  "einheit": "Stk",
+  "name": "Sägekette Ersatz",
+  "gebucht": false,
+  "datum": "2026-11-02",
+  "zeit": 1793000000001,
+  "user": "Beispiel",
+  "beispiel": true
  }
 };
