@@ -444,8 +444,7 @@ function filteredDevices(){
     if(S.fKat&&d.kategorie!==S.fKat)return false;
     if(S.fStatus&&d.status!==S.fStatus)return false;
     if(S.fPlace==='_none'){if(d.standort)return false;}else if(S.fPlace&&d.standort!==S.fPlace)return false;
-    if(can('anlage')){if(S.fAnl==='ja'&&!isAnl(d))return false;if(S.fAnl==='nein'&&isAnl(d))return false;}
-    if(!q)return true;
+        if(!q)return true;
     return [d.inv,d.name,d.typ,d.hersteller,d.modell,d.seriennr,d.kennzeichen,d.notiz,placeName(d.standort)].join(' ').toLowerCase().indexOf(q)>=0;
   }).sort((a,b)=>cmp(a.inv,b.inv));
 }
@@ -463,17 +462,17 @@ function invListHtml(){
   h+='<div class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Nr.</th><th>Bezeichnung</th><th>Kategorie</th><th>Lagerplatz</th><th>Status</th><th>Nächste Frist</th></tr></thead><tbody>';
   for(const d of list){
     h+='<tr tabindex="0" data-act="open" data-id="'+esc(d.id)+'"><td class="inv">'+esc(d.inv)+'</td>'
-      +'<td><div class="nmcell">'+miniImg(d)+'<div><div class="t" style="font-weight:600;color:var(--fg-strong)">'+esc(d.name)+exTag(d)+(isAnl(d)&&can('anlage')?' <span class="tag">Anlage</span>':'')+'</div><div class="s muted" style="font-size:13px">'+esc([d.typ,d.hersteller,d.modell,d.kennzeichen].filter(Boolean).join(' · '))+'</div></div></div></td>'
+      +'<td><div class="nmcell">'+miniImg(d)+'<div><div class="t" style="font-weight:600;color:var(--fg-strong)">'+esc(d.name)+exTag(d)+'</div><div class="s muted" style="font-size:13px">'+esc([d.typ,d.hersteller,d.modell,d.kennzeichen].filter(Boolean).join(' · '))+'</div></div></div></td>'
       +'<td>'+esc(d.kategorie||'')+'</td><td>'+esc(placeName(d.standort))+'</td><td>'+statusPill(d.status)+'</td><td>'+nextCell(d)+'</td></tr>';
   }
   h+='</tbody></table></div><div class="cards">';
   for(const d of list){
     h+='<button type="button" class="dcard" data-act="open" data-id="'+esc(d.id)+'"><div class="top2"><span class="inv">'+esc(d.inv)+'</span>'+statusPill(d.status)+'</div>'
-      +'<div class="t" style="font-weight:600;color:var(--fg-strong)">'+miniImg(d)+esc(d.name)+exTag(d)+(isAnl(d)&&can('anlage')?' <span class="tag">Anlage</span>':'')+'</div>'
+      +'<div class="t" style="font-weight:600;color:var(--fg-strong)">'+miniImg(d)+esc(d.name)+exTag(d)+'</div>'
       +'<div class="meta"><span>'+esc(d.kategorie||'')+'</span><span>'+esc(placeName(d.standort))+'</span></div>'
       +'<div>'+nextCell(d)+'</div></button>';
   }
-  h+='</div></div><p class="muted" style="margin-top:10px;font-size:13px">'+list.length+' von '+S.devices.length+' Einträgen</p>'+(can('anlage')?anlageSummary(list):'');
+  h+='</div></div><p class="muted" style="margin-top:10px;font-size:13px">'+list.length+' von '+S.devices.length+' Einträgen</p>';
   return h;
 }
 function vInventar(){
@@ -485,7 +484,6 @@ function vInventar(){
     +'<div class="field"><label class="sr" for="fKat">Kategorie</label><select id="fKat" data-bind="fKat">'+options(katOpts(),S.fKat,'Alle Kategorien')+'</select></div>'
     +'<div class="field"><label class="sr" for="fStatus">Status</label><select id="fStatus" data-bind="fStatus">'+options(statusOpts(),S.fStatus,'Jeder Status')+'</select></div>'
     +'<div class="field"><label class="sr" for="fPlace">Lagerplatz</label><select id="fPlace" data-bind="fPlace">'+options(placeOpts().concat([['_none','Ohne Lagerplatz']]),S.fPlace,'Alle Lagerplätze')+'</select></div>'
-    +(can('anlage')?'<div class="field"><label class="sr" for="fAnl">Anlagevermögen</label><select id="fAnl" data-bind="fAnl">'+options([['ja','Im Anlagevermögen'],['nein','Nicht im Anlagevermögen']],S.fAnl,'Anlagevermögen: alle')+'</select></div>':'')
     +'</div>';
   h+='<div id="invList">'+invListHtml()+'</div>';
   return h;
@@ -509,13 +507,13 @@ function vDetail(){
     +'<dt>Seriennummer</dt><dd>'+esc(d.seriennr||'–')+'</dd>'
     +'<dt>Baujahr</dt><dd>'+esc(d.baujahr||'–')+'</dd>'
     +(d.kategorie==='Fahrzeug'||d.kennzeichen?'<dt>Kennzeichen</dt><dd>'+esc(d.kennzeichen||'–')+'</dd>':'')
-    +'<dt>Fahrzeug</dt><dd>'+(isVeh(d)?'Ja'+(d.fahrer?', zugewiesen an '+esc(userNameOf(d.fahrer)||'?'):''):'Nein'+(loadedOn(d.id)&&devById(loadedOn(d.id).fahrzeugId)?', geladen auf <button type="button" class="btn link" data-act="open" data-id="'+esc(loadedOn(d.id).fahrzeugId)+'">'+esc(devById(loadedOn(d.id).fahrzeugId).inv)+'</button>':''))+'</dd>'
+    +'<dt>Fahrzeug</dt><dd>'+(isVeh(d)?'Ja'+(d.fahrer?', zugewiesen an '+esc(userNameOf(d.fahrer)||'?'):''):'Nein'+(loadedOn(d.id)&&devById(loadedOn(d.id).fahrzeugId)?', zugewiesen zu <button type="button" class="btn link" data-act="open" data-id="'+esc(loadedOn(d.id).fahrzeugId)+'">'+esc(devById(loadedOn(d.id).fahrzeugId).inv)+'</button>':''))+'</dd>'
     +'<dt>Angeschafft</dt><dd>'+fmt(d.anschaffung)+'</dd>'
     +(can('anlage')?'<dt>Preis netto</dt><dd>'+(d.preis!==undefined&&d.preis!==''?eur(d.preis):'–')+'</dd>':'')
     +'<dt>Außer Betrieb</dt><dd>'+fmt(d.ausserbetrieb)+'</dd>'
     +'<dt>Notiz</dt><dd>'+esc(d.notiz||'–')+'</dd></dl></div></section>';
-  if(isVeh(d))h+=loadCard(d,false);
-  h+=anlageCard(d);
+  if(isVeh(d)||loadsOf(d.id).length||canLoad(d))h+=loadCard(d,false);
+
   h+='<section class="card"><div class="hd"><h2>Standort und Status</h2></div><div class="bd form-grid two">'
     +'<div class="field"><label for="dPlace">Lagerplatz</label><select id="dPlace" data-change="setPlace" data-id="'+esc(d.id)+'"'+(w?'':' disabled')+'>'+options(placeOpts(),d.standort||'','Ohne Lagerplatz')+'</select></div>'
     +'<div class="field"><label for="dStatus">Status</label><select id="dStatus" data-change="setStatus" data-id="'+esc(d.id)+'"'+(w?'':' disabled')+'>'+options(statusOpts(),d.status)+'</select></div>'
@@ -670,7 +668,7 @@ function vEinstellungen(){
     +'<div class="chips"><button type="button" class="btn" data-act="copyReport">Bericht kopieren</button>'
     +'<a class="btn" target="_blank" rel="noopener" href="mailto:'+esc((s.empfaenger||[]).join(','))+'?subject='+encodeURIComponent(rp.subject)+'&amp;body='+encodeURIComponent(rp.body.slice(0,1400))+'">Im Mail-Programm öffnen</a></div>'
     +'<p class="muted" style="font-size:13px">Der Mail-Link funktioniert nicht auf jedem Gerät. Kopieren geht immer.</p></div></section>';
-  h+='<section class="card"><div class="hd"><h2>Daten</h2></div><div class="bd stack"><div class="chips"><button type="button" class="btn" data-act="exportInv">Inventar als CSV</button><button type="button" class="btn" data-act="exportFr">Fristen als CSV</button></div>'
+  h+='<section class="card"><div class="hd"><h2>Daten</h2></div><div class="bd stack"><div class="chips"><button type="button" class="btn" data-act="exportInv">Inventar als CSV</button><button type="button" class="btn" data-act="exportFr">Fristen als CSV</button>'+(can('anlage')?'<button type="button" class="btn" data-act="exportAnlage">Anlagevermögen als Excel</button>':'')+'</div>'
     +(hasEx&&can('einstellungen')?'<div><button type="button" class="btn danger" data-act="delExamples">Beispieldaten löschen</button><p class="muted" style="font-size:13px;margin-top:6px">Entfernt nur die mit „Beispiel“ gekennzeichneten Geräte, Lagerplätze und Meldungen.</p></div>':'')
     +'</div></section>';
   const ob=S.outbox.slice().sort((a,b)=>(b.zeit||0)-(a.zeit||0));
@@ -1048,7 +1046,7 @@ const ACT={
   closeModal:()=>closeModal(),
   nav:ds=>{if(ds.v==='scan')S.scanMsg=null;go(ds.v);},
   open:ds=>{closeModal();go('detail',ds.id);},
-  resetFilter:()=>{S.q='';S.fKat='';S.fStatus='';S.fPlace='';S.fAnl='';render();},
+  resetFilter:()=>{S.q='';S.fKat='';S.fStatus='';S.fPlace='';render();},
   frNav:ds=>{S.frFilter=ds.f;S.calMode='liste';go('kalender');},
   calMode:ds=>{S.calMode=ds.m;render();},
   calNav:ds=>{let m=S.cal.m+Number(ds.d),y=S.cal.y;if(m<0){m=11;y--;}if(m>11){m=0;y++;}S.cal={y:y,m:m};S.calSel=null;render();},
@@ -1117,9 +1115,9 @@ const ACT={
     await saveFile('QR-Etiketten.pdf',blob);
   },
   exportInv:async()=>{
-    const rows=[['Nr','Bezeichnung','Kategorie','Art','Hersteller','Modell','Seriennummer','Baujahr','Kennzeichen','Lagerplatz','Status','Nächste Frist am','Nächste Frist','Betriebsstunden','Anschaffung','Außerbetriebnahme','Fahrzeug','Zugewiesen an'].concat(can('anlage')?['Kaufpreis netto','Anlagevermögen','Anlagen-Nr.','Anschaffung am','Anschaffungskosten netto','Nutzungsdauer Jahre','Restbuchwert']:[])];
+    const rows=[['Nr','Bezeichnung','Kategorie','Art','Hersteller','Modell','Seriennummer','Baujahr','Kennzeichen','Lagerplatz','Status','Nächste Frist am','Nächste Frist','Betriebsstunden','Anschaffung','Außerbetriebnahme','Fahrzeug','Zugewiesen an'].concat(can('anlage')?['Kaufpreis netto']:[])];
     const dec=n=>String(round2(n)).replace('.',',');
-    S.devices.slice().sort((a,b)=>cmp(a.inv,b.inv)).forEach(d=>{const f=nextFrist(d);rows.push([d.inv,d.name,d.kategorie,d.typ,d.hersteller,d.modell,d.seriennr,d.baujahr,d.kennzeichen,placeName(d.standort),STATUS[d.status]||d.status,f?dueLabel(f):'',f?f.art:'',hasMeter(d)?d.stunden:'',isDate(d.anschaffung)?fmt(d.anschaffung):'',isDate(d.ausserbetrieb)?fmt(d.ausserbetrieb):'',isVeh(d)?'ja':'nein',userNameOf(d.fahrer)].concat(can('anlage')?[d.preis!==undefined&&d.preis!==''?dec(d.preis):''].concat(isAnl(d)?['ja',d.anlage.nr||'',fmt(d.anlage.datum),dec(d.anlage.kosten),nbr(d.anlage.nutzung),dec(anlageInfo(d.anlage).rest)]:['nein','','','','','']):[]));});
+    S.devices.slice().sort((a,b)=>cmp(a.inv,b.inv)).forEach(d=>{const f=nextFrist(d);rows.push([d.inv,d.name,d.kategorie,d.typ,d.hersteller,d.modell,d.seriennr,d.baujahr,d.kennzeichen,placeName(d.standort),STATUS[d.status]||d.status,f?dueLabel(f):'',f?f.art:'',hasMeter(d)?d.stunden:'',isDate(d.anschaffung)?fmt(d.anschaffung):'',isDate(d.ausserbetrieb)?fmt(d.ausserbetrieb):'',isVeh(d)?'ja':'nein',userNameOf(d.fahrer)].concat(can('anlage')?[d.preis!==undefined&&d.preis!==''?dec(d.preis):'']:[]));});
     await saveFile('Inventar.csv',csv(rows));
   },
   exportFr:async()=>{
@@ -2468,6 +2466,71 @@ function anlageSummary(list){
 }
 Object.assign(ACT,{editAnlage:ds=>{if(needWrite('anlage')){const d=devById(ds.id);if(d)anlageForm(d);}}});
 
+
+/* ================= Excel-Export (.xlsx ohne Bibliothek) ================= */
+const XLSX_CRC=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0;};})();
+function zipStore(files){
+  const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+  const u16=v=>[v&255,(v>>8)&255],u32=v=>[v&255,(v>>8)&255,(v>>16)&255,(v>>24)&255];
+  files.forEach(f=>{
+    const nm=enc.encode(f.name),d=enc.encode(f.data),crc=XLSX_CRC(d);
+    const lh=new Uint8Array([0x50,0x4b,3,4,20,0,0,8,0,0,0,0,33,0,...u32(crc),...u32(d.length),...u32(d.length),...u16(nm.length),0,0]);
+    parts.push(lh,nm,d);
+    cen.push(new Uint8Array([0x50,0x4b,1,2,20,0,20,0,0,8,0,0,0,0,33,0,...u32(crc),...u32(d.length),...u32(d.length),...u16(nm.length),0,0,0,0,0,0,0,0,0,0,0,0,...u32(off)]),nm);
+    off+=lh.length+nm.length+d.length;
+  });
+  let cl=0;cen.forEach(c=>cl+=c.length);
+  const end=new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(cl),...u32(off),0,0]);
+  return new Blob(parts.concat(cen,[end]),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+/* sheet: {name, cols:[{h,w,t:'s'|'n'|'e'}], rows:[[...]], total:{label,sumCols:[idx]}} */
+function buildXlsx(sh){
+  const X=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'');
+  const L=i=>{let s='',n=i+1;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26);}return s;};
+  let x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>';
+  sh.cols.forEach((c,i)=>{x+='<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+(c.w||14)+'" customWidth="1"/>';});
+  x+='</cols><sheetData><row r="1">'+sh.cols.map((c,i)=>'<c r="'+L(i)+'1" s="1" t="inlineStr"><is><t>'+X(c.h)+'</t></is></c>').join('')+'</row>';
+  const cell=(c,i,r,v)=>{
+    if(v===''||v==null)return '';
+    const ref=L(i)+r;
+    if(c.t==='n'&&isFinite(Number(v)))return '<c r="'+ref+'" s="2"><v>'+Number(v)+'</v></c>';
+    if(c.t==='i'&&isFinite(Number(v)))return '<c r="'+ref+'" s="3"><v>'+Number(v)+'</v></c>';
+    return '<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+X(v)+'</t></is></c>';
+  };
+  sh.rows.forEach((row,ri)=>{const r=ri+2;x+='<row r="'+r+'">'+row.map((v,i)=>cell(sh.cols[i],i,r,v)).join('')+'</row>';});
+  const last=sh.rows.length+1;
+  if(sh.total&&sh.rows.length){
+    const r=last+1;x+='<row r="'+r+'"><c r="A'+r+'" s="4" t="inlineStr"><is><t>'+X(sh.total.label)+'</t></is></c>';
+    sh.total.sumCols.forEach(i=>{x+='<c r="'+L(i)+r+'" s="5"><f>SUM('+L(i)+'2:'+L(i)+last+')</f></c>';});x+='</row>';
+  }
+  x+='</sheetData><autoFilter ref="A1:'+L(sh.cols.length-1)+Math.max(1,last)+'"/></worksheet>';
+  const styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF4F7A1E"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="4" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="1" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="4" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  const hdr='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  return zipStore([
+    {name:'[Content_Types].xml',data:hdr+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
+    {name:'_rels/.rels',data:hdr+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+    {name:'xl/workbook.xml',data:hdr+'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="'+X(sh.name)+'" sheetId="1" r:id="rId1"/></sheets></workbook>'},
+    {name:'xl/_rels/workbook.xml.rels',data:hdr+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+    {name:'xl/styles.xml',data:styles},
+    {name:'xl/worksheets/sheet1.xml',data:x}
+  ]);
+}
+function anlageRows(){
+  return S.devices.filter(isAnl).sort((a,b)=>cmp(a.inv,b.inv)).map(d=>{
+    const a=d.anlage,i=anlageInfo(a),rep=S.repairs.filter(r=>r.geraetId===d.id).reduce((s,r)=>s+nbr(r.kosten),0);
+    return [d.inv,a.nr||'',d.name,d.kategorie,d.typ,d.hersteller,d.modell,d.seriennr,d.baujahr,d.kennzeichen,placeName(d.standort),STATUS[d.status]||d.status,
+      isVeh(d)?'ja':'nein',userNameOf(d.fahrer),fmt(a.datum),round2(nbr(a.kosten)),nbr(a.nutzung),nbr(a.nutzung)>0?round2(nbr(a.kosten)/nbr(a.nutzung)):'',i.ende?fmt(i.ende):'',round2(i.rest),i.voll?'ja':'nein',
+      rep>0?round2(rep):'',isDate(d.ausserbetrieb)?fmt(d.ausserbetrieb):'',a.notiz||''];
+  });
+}
+Object.assign(ACT,{exportAnlage:async()=>{
+  if(!can('anlage')){toast('Dafür fehlt die Berechtigung.','err');return;}
+  const rows=anlageRows();if(!rows.length){toast('Es ist noch nichts im Anlagevermögen.','err');return;}
+  const cols=[['Inventar-Nr.',13],['Anlagen-Nr.',12],['Bezeichnung',30],['Kategorie',16],['Art',18],['Hersteller',16],['Modell',16],['Seriennummer',18],['Baujahr',9],['Kennzeichen',13],['Lagerplatz',18],['Status',14],['Fahrzeug',9],['Zugewiesen an',18],['Angeschafft am',14],['Anschaffungskosten netto €',16,'n'],['Nutzungsdauer Jahre',11,'i'],['Abschreibung pro Jahr €',14,'n'],['Abgeschrieben bis',14],['Restbuchwert heute €',15,'n'],['Voll abgeschrieben',11],['Reparaturkosten netto €',15,'n'],['Außer Betrieb seit',14],['Notiz',30]].map(c=>({h:c[0],w:c[1],t:c[2]||'s'}));
+  const blob=buildXlsx({name:'Anlagevermögen',cols:cols,rows:rows,total:{label:'Summe',sumCols:[15,17,19,21]}});
+  await saveFile('Anlagevermoegen_'+today()+'.xlsx',blob);
+}});
+
 /* ================= QR-Codes: frei zuweisbar ================= */
 const codesOf=(typ,id)=>S.qrs.filter(l=>l.zuweisung&&l.zuweisung.typ===typ&&l.zuweisung.id===id).sort((a,b)=>cmp(a.id,b.id));
 const codeOf=(typ,id)=>{const l=codesOf(typ,id)[0];return l?l.id:'';};
@@ -2565,7 +2628,7 @@ function loadCard(v,titled){
   const devs=ls.filter(l=>l.typ==='geraet').sort((a,b)=>cmp(loadText(a),loadText(b))),pts=ls.filter(l=>l.typ==='teil').sort((a,b)=>cmp(loadText(a),loadText(b)));
   let h='<section class="card"><div class="hd"><h2>'+(titled?'<button type="button" class="btn link" data-act="open" data-id="'+esc(v.id)+'" style="font:inherit;letter-spacing:inherit;text-transform:inherit">'+esc(v.inv+' · '+v.name)+'</button>':'Beladung')+'</h2><span class="sp"></span>'
     +'<button type="button" class="btn sm" data-act="copyLoad" data-id="'+esc(v.id)+'">Liste kopieren</button>'+(w?'<button type="button" class="btn sm primary" data-act="loadAdd" data-id="'+esc(v.id)+'">'+ic('plus','sm')+' Laden</button>':'')+'</div>'
-    +'<div class="bd"><div class="s muted">'+(titled&&v.kennzeichen?esc(v.kennzeichen)+' · ':'')+'Zugewiesen an</div><div style="margin-top:4px;max-width:320px">'+driverSelect(v)+'</div></div>'
+    +(isVeh(v)?'<div class="bd"><div class="s muted">'+(titled&&v.kennzeichen?esc(v.kennzeichen)+' · ':'')+'Zugewiesen an</div><div style="margin-top:4px;max-width:320px">'+driverSelect(v)+'</div></div>':'')
     +'<div class="bd s muted" style="border-top:1px solid var(--line);padding-bottom:0">Inventar ('+devs.length+')</div>'+(devs.length?devs.map(l=>loadRow(l,w)).join(''):'<div class="empty" style="padding:14px">Kein Inventar geladen.</div>')
     +'<div class="bd s muted" style="border-top:1px solid var(--line);padding-bottom:0">Material ('+pts.length+')</div>'+(pts.length?pts.map(l=>loadRow(l,w)).join(''):'<div class="empty" style="padding:14px">Kein Material geladen.</div>');
   return h+'</section>';
@@ -2590,12 +2653,13 @@ function myVehicleNote(){
   return '<div class="note"><div>Ihr Fahrzeug: '+vs.map(v=>'<button type="button" class="btn link" data-act="nav" data-v="fahrzeuge"><strong>'+esc(v.inv+' · '+v.name)+'</strong></button> ('+loadsOf(v.id).length+' Positionen geladen)').join(', ')+'</div></div>';
 }
 function loadForm(v){
-  const free=S.devices.filter(d=>!isVeh(d)&&d.status!=='aus').sort((a,b)=>cmp(a.inv,b.inv));
-  const dopts=free.map(d=>{const l=loadedOn(d.id),on=l&&devById(l.fahrzeugId);return [d.id,d.inv+' · '+d.name+(on?' (liegt auf '+on.inv+')':'')];});
+  const above=new Set([v.id]);for(let o=loadedOn(v.id),n=0;o&&n<50;n++){above.add(o.fahrzeugId);o=loadedOn(o.fahrzeugId);}
+  const free=S.devices.filter(d=>!above.has(d.id)&&d.status!=='aus').sort((a,b)=>cmp(a.inv,b.inv));
+  const dopts=free.map(d=>{const l=loadedOn(d.id),on=l&&devById(l.fahrzeugId);return [d.id,d.inv+' · '+d.name+(on?' (zugewiesen zu '+on.inv+')':'')];});
   const popts=S.parts.slice().sort((a,b)=>cmp(a.name,b.name)).map(p=>[p.id,p.name+' ('+nbr(p.bestand)+' '+unitOf(p)+' im Lager)']);
-  openModal({title:'Beladung · '+v.inv,wide:true,submit:'Laden',
+  openModal({title:(isVeh(v)?'Beladung · ':'Zuweisen zu ')+v.inv,wide:true,submit:'Laden',
     body:'<div class="form-grid"><div class="field"><label for="f_typ">Was wird geladen?</label><select id="f_typ" name="typ">'+options([['geraet','Inventar (Gerät, Maschine, Werkzeug)'],['teil','Material oder Ersatzteil']],'geraet')+'</select></div>'
-      +'<div class="field" id="ldDev"><label for="f_dev">Inventar</label><select id="f_dev" name="dev">'+options(dopts,'','Auswählen …')+'</select><span class="hint">Liegt es schon auf einem anderen Fahrzeug, wird es umgeladen.</span></div>'
+      +'<div class="field" id="ldDev"><label for="f_dev">Inventar</label><select id="f_dev" name="dev">'+options(dopts,'','Auswählen …')+'</select><span class="hint">Ist es schon einem anderen Inventar oder Fahrzeug zugewiesen, wird es umgeladen.</span></div>'
       +'<div id="ldPart" hidden class="form-grid"><div class="field"><label for="f_teil">Material</label><select id="f_teil" name="teil">'+options(popts,'','Auswählen …')+'</select></div>'
       +inp('Menge','menge',1,'min="0.01" step="any" inputmode="decimal"',null,'number')
       +'<label class="check"><input type="checkbox" name="abbuchen" checked> Aus dem Lager abbuchen</label></div></div>',
@@ -2603,12 +2667,12 @@ function loadForm(v){
     onSubmit:async fd=>{
       if(!canLoad(v)){needWrite('beladen');return false;}
       if(gv(fd,'typ')==='geraet'){
-        const d=devById(gv(fd,'dev'));if(!d){toast('Bitte ein Inventarstück auswählen.','err');return false;}
+        const d=devById(gv(fd,'dev'));if(!d){toast('Bitte ein Inventar auswählen.','err');return false;}
         const old=loadedOn(d.id);
-        if(old&&old.fahrzeugId===v.id){toast('Das liegt schon auf diesem Fahrzeug.','err');return false;}
+        if(old&&old.fahrzeugId===v.id){toast('Das ist hier schon zugewiesen.','err');return false;}
         if(old)await db.doc('beladung/'+old.id).delete();
         await db.collection('beladung').doc().set({fahrzeugId:v.id,typ:'geraet',refId:d.id,datum:today(),zeit:Date.now(),user:S.meId||''});
-        await patchDev(d.id,{verlauf:logEntry(d,'Auf Fahrzeug '+v.inv+' geladen')});
+        await patchDev(d.id,{verlauf:logEntry(d,'Zugewiesen zu '+v.inv)});
         toast(d.inv+' geladen.');
       }else{
         const p=partById(gv(fd,'teil')),menge=round2(gv(fd,'menge')),ab=!!fd.get('abbuchen');

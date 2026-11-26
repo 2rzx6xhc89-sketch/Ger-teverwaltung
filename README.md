@@ -106,3 +106,8 @@ Unter **Mehr → Benutzer und Rollen** richtet der Administrator die Anmeldung e
 - Ein Fahrzeug wird einem **Benutzer zugewiesen** (am Fahrzeug oder im Bearbeiten-Dialog). Dafür muss die Benutzerverwaltung eingerichtet sein.
 - Auf ein Fahrzeug lassen sich **Inventar** (jedes Stück liegt auf höchstens einem Fahrzeug) und **Material** laden. Material kann dabei aus dem Lager abgebucht werden und beim Entfernen zurückgebucht werden.
 - **Mehr → Fahrzeuge und Beladung:** Wer das Recht „Fahrzeuge zuweisen und beladen“ hat (Administrator, Büro), sieht alle Fahrzeuge, kann nach „Wo liegt …?“ suchen und Beladungslisten kopieren. Andere Benutzer sehen unter „Meine Beladung“ nur ihr eigenes Fahrzeug und dürfen es mit dem Recht „Lager bedienen“ selbst be- und entladen. In bereits gespeicherten Rollen müssen die neue Ansicht und das neue Recht einmal angehakt werden.
+
+### Änderungen (Anlagevermögen, Zuweisung)
+- Anlagevermögen erscheint nicht mehr in der Inventarliste oder Geräteseite. Es wird nur beim Anlegen/Bearbeiten eines Geräts ausgefüllt (Häkchen „In das Anlagevermögen aufnehmen“).
+- Einstellungen → Daten → „Anlagevermögen als Excel“ exportiert alle Anlagegüter mit allen Daten als .xlsx (inkl. Restbuchwert, Reparaturkosten, Summenzeile).
+- Jedes Inventar kann einem anderen Inventar zugewiesen werden (nicht nur Fahrzeugen): auf der Geräteseite „Laden“.
